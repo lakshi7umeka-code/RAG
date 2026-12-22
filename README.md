@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # RAG prototype
 
 A small RAG prototype using Milvus for vector search and vLLM for embedding,
@@ -112,3 +113,6 @@ retrieved context to the generation model.
 
 Do not add model weights, database volumes, local environment files, or Docker
 Engine data to commits.
+=======
+# RAG
+>>>>>>> 5ab61ce29543c971306ed037a2186f0d7c56f79a
