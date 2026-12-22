@@ -1,0 +1,41 @@
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Downloaded models and persistent service data
+/models/
+/volumes/
+
+# Docker Engine data currently located in this workspace
+/buildkit/
+/containers/
+/image/
+/network/
+/plugins/
+/rootfs/
+/runtimes/
+/swarm/
+/tmp/
+/engine-id
+
+# Local scratch file
+/tst
+
+# Logs and editor/OS files
+*.log
+.DS_Store
+.vscode/
+.idea/

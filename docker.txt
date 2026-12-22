@@ -1,0 +1,29 @@
+systemctl start docker
+
+docker compose up -d ___
+docker compose -f <docker-compose.yml> up -d ___
+docker compose -f <docker-compose.yml> up -d --remove-orphans ___
+docker compose -f <docker-compose.yml> up -d <service-module> ___
+
+#note:: 
+        compose -|----------> service
+        docker --|----------> container 
+
+nvidia-smi && docker ps
+
+
+
+docker compose -f <docker-compose.yml> down
+
+docker pull <image>:<tag>______________________-download images
+docker images__________________________________-images available
+docker run -d <image>:<tag>____________________-build container from image
+docker ps______________________________________-containers available
+docker logs <container>________________________-logging container logs
+    docker logs <container> 2>&1 | grep "xy*z"
+docker start/stop <container-name>
+
+
+//----------------------------
+
+docker volume ls/inspect/rm/prune/create

@@ -1,0 +1,68 @@
+x-vllm-image: &vllm-image vllm/vllm-openai:v0.35.0
+
+services:
+  bi-enc:
+    image: *vllm-image
+    container_name: vllm-embed
+    ipc : host
+    ports:
+      - "8001:8000"
+    volumes:
+      - ${MODEL_CACHE_DIRECTORY:-./models}:/root/.cache/huggingface
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    command: >
+      Qwen/Qwen3-Embedding-0.6B
+      --runner pooling
+      --gpu-memory-utilization 0.90
+      --max-model-len 2048
+      --enforce-eager
+
+  X-enc:
+    image: *vllm-image
+    container_name: vllm-rerank
+    ipc: host
+    ports:
+      - "8002:8000"
+    volumes:
+      - ${MODEL_CACHE_DIRECTORY:-./models}:/root/.cache/huggingface
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    command:
+      Qwen/Qwen3-Reranker-0.6B
+      --runner pooling
+      --gpu-memory-utilization 0.10
+      --max-model-len 2048
+      --enforce-eager
+      
+  gen:
+    image: *vllm-image
+    container_name: vllm-gen
+    ipc: host
+    ports:
+      - "8003:8000"
+    volumes:
+      - ${MODEL_CACHE_DIRECTORY:-./models}:/root/.cache/huggingface
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    command:
+       Orion-zhen/Qwen3-0.6B-AWQ
+      --gpu-memory-utilization 0.10
+      --max-model-len 2048
+      --enforce-eager
+
